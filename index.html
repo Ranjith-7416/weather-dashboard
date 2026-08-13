@@ -1,0 +1,557 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="A modern weather dashboard built with HTML, CSS and JavaScript."
+    >
+
+    <title>Weather Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+<body>
+
+    <div class="background background-one"></div>
+    <div class="background background-two"></div>
+
+
+    <main class="container">
+
+
+        <!-- =========================================
+             HEADER
+        ========================================== -->
+
+        <header class="header">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    ☁
+                </div>
+
+                <div>
+
+                    <h1>
+                        Weather<span>ly</span>
+                    </h1>
+
+                    <p>
+                        Weather Dashboard
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="live-status">
+
+                <span class="status-dot"></span>
+
+                LIVE WEATHER
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================================
+             SEARCH SECTION
+        ========================================== -->
+
+        <section class="search-section">
+
+            <div class="search-box">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search for a city..."
+                    autocomplete="off"
+                >
+
+                <button
+                    id="searchButton"
+                >
+                    Search
+                </button>
+
+            </div>
+
+
+            <button
+                id="locationButton"
+                class="location-button"
+            >
+
+                📍 Use my location
+
+            </button>
+
+        </section>
+
+
+        <!-- =========================================
+             ERROR MESSAGE
+        ========================================== -->
+
+        <div
+            id="errorMessage"
+            class="error-message hidden"
+        ></div>
+
+
+        <!-- =========================================
+             LOADING
+        ========================================== -->
+
+        <div
+            id="loading"
+            class="loading hidden"
+        >
+
+            <div class="spinner"></div>
+
+            <p>
+                Getting weather data...
+            </p>
+
+        </div>
+
+
+        <!-- =========================================
+             WEATHER DASHBOARD
+        ========================================== -->
+
+        <section
+            id="weatherDashboard"
+            class="hidden"
+        >
+
+
+            <!-- =====================================
+                 LOCATION
+            ====================================== -->
+
+            <div class="location-header">
+
+                <div>
+
+                    <p class="small-label">
+                        CURRENT LOCATION
+                    </p>
+
+                    <h2 id="locationName">
+                        Chennai
+                    </h2>
+
+                    <p id="locationCountry">
+                        India
+                    </p>
+
+                </div>
+
+
+                <div class="current-date">
+
+                    <span id="currentDay">
+                        Today
+                    </span>
+
+                    <span id="currentDate">
+                        -
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 CURRENT WEATHER
+            ====================================== -->
+
+            <div class="current-weather-card">
+
+
+                <div class="weather-main">
+
+                    <div
+                        id="weatherIcon"
+                        class="weather-icon"
+                    >
+                        ☀️
+                    </div>
+
+
+                    <div>
+
+                        <div class="temperature">
+
+                            <span id="temperature">
+                                28
+                            </span>
+
+                            <sup>°C</sup>
+
+                        </div>
+
+                        <p
+                            id="weatherDescription"
+                            class="weather-description"
+                        >
+                            Clear sky
+                        </p>
+
+                        <p class="feels-like">
+
+                            Feels like
+
+                            <strong id="feelsLike">
+                                30°C
+                            </strong>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="weather-extra">
+
+
+                    <div class="weather-stat">
+
+                        <span class="stat-icon">
+                            💧
+                        </span>
+
+                        <div>
+
+                            <small>
+                                HUMIDITY
+                            </small>
+
+                            <strong id="humidity">
+                                65%
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="weather-stat">
+
+                        <span class="stat-icon">
+                            💨
+                        </span>
+
+                        <div>
+
+                            <small>
+                                WIND
+                            </small>
+
+                            <strong id="wind">
+                                12 km/h
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="weather-stat">
+
+                        <span class="stat-icon">
+                            🌧️
+                        </span>
+
+                        <div>
+
+                            <small>
+                                PRECIPITATION
+                            </small>
+
+                            <strong id="precipitation">
+                                0 mm
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="weather-stat">
+
+                        <span class="stat-icon">
+                            ☀️
+                        </span>
+
+                        <div>
+
+                            <small>
+                                DAYLIGHT
+                            </small>
+
+                            <strong id="daylight">
+                                Day
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 SUN
+            ====================================== -->
+
+            <div class="sun-card">
+
+
+                <div class="sun-item">
+
+                    <div class="sun-icon">
+                        🌅
+                    </div>
+
+                    <div>
+
+                        <small>
+                            SUNRISE
+                        </small>
+
+                        <strong id="sunrise">
+                            06:00
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="sun-progress">
+
+                    <div class="sun-progress-line">
+
+                        <div
+                            id="sunProgress"
+                            class="sun-progress-fill"
+                        ></div>
+
+                    </div>
+
+                    <span>
+                        ☀️
+                    </span>
+
+                </div>
+
+
+                <div class="sun-item">
+
+                    <div class="sun-icon">
+                        🌇
+                    </div>
+
+                    <div>
+
+                        <small>
+                            SUNSET
+                        </small>
+
+                        <strong id="sunset">
+                            18:20
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 FORECAST TITLE
+            ====================================== -->
+
+            <div class="section-title">
+
+                <div>
+
+                    <span>
+                        01
+                    </span>
+
+                    <h2>
+                        7-Day Forecast
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 FORECAST
+            ====================================== -->
+
+            <div
+                id="forecast"
+                class="forecast-grid"
+            ></div>
+
+
+            <!-- =====================================
+                 WEATHER INFO
+            ====================================== -->
+
+            <div class="info-section">
+
+
+                <div class="info-card">
+
+                    <span>
+                        🌡️
+                    </span>
+
+                    <div>
+
+                        <small>
+                            TEMPERATURE RANGE
+                        </small>
+
+                        <strong id="temperatureRange">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span>
+                        🌧️
+                    </span>
+
+                    <div>
+
+                        <small>
+                            RAIN CHANCE
+                        </small>
+
+                        <strong id="rainChance">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span>
+                        💨
+                    </span>
+
+                    <div>
+
+                        <small>
+                            MAX WIND
+                        </small>
+
+                        <strong id="maxWind">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =========================================
+             EMPTY STATE
+        ========================================== -->
+
+        <section
+            id="emptyState"
+            class="empty-state"
+        >
+
+            <div class="empty-icon">
+                🌤️
+            </div>
+
+            <h2>
+                Search for a city
+            </h2>
+
+            <p>
+                Enter a city name above to see
+                current weather and a 7-day forecast.
+            </p>
+
+        </section>
+
+
+        <!-- =========================================
+             FOOTER
+        ========================================== -->
+
+        <footer>
+
+            <p>
+                Weatherly
+            </p>
+
+            <span>
+                Built with HTML · CSS · JavaScript
+            </span>
+
+        </footer>
+
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
